@@ -57,7 +57,7 @@ void Water::Init()
     }
 
     uintptr_t callingAddress = reinterpret_cast<uintptr_t>(p.get(0).get<uint8_t>(0));
-    uintptr_t origSwitchWaterAddr = reinterpret_cast<uintptr_t>(hook::get_call(callingAddress));
+    uintptr_t origSwitchWaterAddr = hook::get_call(callingAddress);
     sprintf_s(msg, sizeof(msg),
               "Water::Init: callSite=0x%p origSwitchWater=0x%p",
               reinterpret_cast<void*>(callingAddress),
